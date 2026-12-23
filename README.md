@@ -490,6 +490,15 @@ BTC:0.01,XXBTZUSD
 ETH:1,XXETHZUSD
 ```
 
+Kraken lists a few assets under a different name. Nano (XNO) trades on Kraken as
+`NANO`, so its pair key is `NANOUSD`; the script maps `XNO` to Kraken's `nano`
+pair for you:
+```
+CRYPTO:BTC,XNO
+BTC:0.01,XXBTZUSD
+XNO:100,NANOUSD
+```
+
 To use a different API, set the following in your `.env` file: (example using Bitcoin)
 ```shell
 CRYPTO_PRICE_URL_BTC="https://api.kraken.com/0/public/Ticker?pair=xbtgbp"
