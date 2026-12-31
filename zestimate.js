@@ -71,13 +71,18 @@ async function getZestimate(URL) {
       console.log('Difference:', diff);
 
       if (diff != 0) {
+        if (ownership == 1) {
+          notes = `Update Zestimate to ${zestimate / 100}`;
+        } else {
+          notes = `Update Zestimate to ${zestimate * ownership / 100} (${zestimate / 100}*${showPercent(ownership)})`;
+        }
         await api.importTransactions(account.id, [{
           date: new Date(),
           payee: payeeId,
           amount: diff,
           cleared: true,
           reconciled: true,
-          notes: `Update Zestimate to ${zestimate * ownership / 100} (${zestimate / 100}*${showPercent(ownership)})`,
+          notes: notes,
         }]);
       }
 
