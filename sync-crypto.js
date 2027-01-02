@@ -24,8 +24,15 @@ function getValueAtPath(obj, path) {
     }, obj);
 }
 
+// Kraken lists some assets under a different name than their usual ticker:
+// Nano trades as XNO everywhere else, but Kraken's pairs are nanousd/NANOUSD.
+const KRAKEN_ASSET_NAMES = {
+    XNO: 'nano',
+};
+
 async function getCryptoPrice(crypto, krakenPath) {
-    const url = process.env[`CRYPTO_PRICE_URL_${crypto.toUpperCase()}`] || `https://api.kraken.com/0/public/Ticker?pair=${crypto}usd`;
+    const krakenAsset = KRAKEN_ASSET_NAMES[crypto.toUpperCase()] || crypto;
+    const url = process.env[`CRYPTO_PRICE_URL_${crypto.toUpperCase()}`] || `https://api.kraken.com/0/public/Ticker?pair=${krakenAsset}usd`;
     if (!krakenPath && !process.env[`CRYPTO_PRICE_JSON_PATH_${crypto.toUpperCase()}`]) {
         console.error(`No Kraken path provided for ${crypto}. Please set CRYPTO_PRICE_JSON_PATH_${crypto.toUpperCase()} environment variable or provide krakenPath argument.`);
         return undefined;
